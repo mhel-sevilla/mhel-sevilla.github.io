@@ -137,6 +137,15 @@ footer{position:relative;z-index:2;padding:32px var(--g);max-width:1200px;margin
 @keyframes tdie{0%,100%{fill:hsl(var(--primary)/.04)}50%{fill:hsl(var(--primary)/.2)}}
 .chip.off *{animation-play-state:paused!important}
 @media(max-width:767px){.chip{width:92vw;right:-20vw;top:10vh;opacity:.4}}
+@media(max-width:767px){.chip .cb,.chip .die,.chip .tp{display:none}}
+.ext{position:absolute;left:0;top:0;z-index:55;pointer-events:none;overflow:visible}
+.ext path{fill:none;stroke:hsl(var(--primary));stroke-linecap:round;stroke-linejoin:round}
+.ext .eb{stroke:hsl(var(--primary)/.3);stroke-width:1.5}
+.ext .ef,.ext .eg{animation:extflow var(--T,5s) linear infinite}
+.ext .ef{stroke-width:2.6}
+.ext .eg{stroke-width:8;opacity:.22}
+.ext circle{fill:#0a0f06;stroke:hsl(var(--primary));stroke-width:1.5;animation:tblink 3s ease-in-out infinite}
+.ext.off *{animation-play-state:paused!important}
 </style>
 </head>
 <body>
@@ -159,7 +168,7 @@ footer{position:relative;z-index:2;padding:32px var(--g);max-width:1200px;margin
 <header class="hero" id="top">
 <div class="grid"></div>
 <div class="glow" id="glow"></div>
-<div class="chip" id="chip" aria-hidden="true"><svg viewBox="0 0 600 600"><defs><radialGradient id="cg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#90ff03" stop-opacity=".32"/><stop offset="1" stop-color="#90ff03" stop-opacity="0"/></radialGradient></defs><circle class="halo" cx="300" cy="300" r="260"/><g id="tr"></g><rect x="196" y="196" width="208" height="208" rx="18" fill="#0a0f06" stroke="#90ff03" stroke-opacity=".75" stroke-width="2"/><rect class="die" x="226" y="226" width="148" height="148" rx="10" stroke="#90ff03" stroke-opacity=".45" stroke-width="1.5"/><text x="300" y="322" text-anchor="middle" font-family="Sora,system-ui,sans-serif" font-weight="700" font-size="62" fill="#90ff03">AI</text></svg></div>
+<div class="chip" id="chip" aria-hidden="true"><svg viewBox="0 0 600 600"><defs><radialGradient id="cg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#90ff03" stop-opacity=".32"/><stop offset="1" stop-color="#90ff03" stop-opacity="0"/></radialGradient></defs><circle class="halo" cx="300" cy="300" r="260"/><g id="tr"></g><rect class="cb" x="196" y="196" width="208" height="208" rx="18" fill="#0a0f06" stroke="#90ff03" stroke-opacity=".75" stroke-width="2"/><rect class="die" x="226" y="226" width="148" height="148" rx="10" stroke="#90ff03" stroke-opacity=".45" stroke-width="1.5"/><text x="300" y="322" text-anchor="middle" font-family="Sora,system-ui,sans-serif" font-weight="700" font-size="62" fill="#90ff03">AI</text></svg></div>
 <div class="ct">
 <h1 class="a" style="animation-delay:.2s">IT <span>&amp;</span> CCTV <span>Technician</span></h1>
 <p class="desc a" style="animation-delay:.55s">Experienced IT Technician skilled in hardware/software troubleshooting, CCTV installation, LAN configuration, and providing on-site or remote support. Known for attention to detail and effective problem-solving in residential and commercial settings.</p>
@@ -305,9 +314,39 @@ function mk(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttrib
 P.forEach(function(d,i){
 var b=mk("path",{d:d,"class":"tb"});var l=b.getTotalLength(),e=b.getPointAtLength(l);
 mk("circle",{cx:e.x,cy:e.y,r:4,"class":"tp"}).style.animationDelay=(i*.37)+"s";
-["tg","tf"].forEach(function(k){var p=mk("path",{d:d,pathLength:100,"class":k});p.style.animationDuration=(3+(i%5)*.7)+"s";p.style.animationDelay=(i*.45)+"s"})
+(i===0?[]:["tg","tf"]).forEach(function(k){var p=mk("path",{d:d,pathLength:100,"class":k});p.style.animationDuration=(3+(i%5)*.7)+"s";p.style.animationDelay=(i*.45)+"s"})
 });
 if(hero&&"IntersectionObserver"in window){new IntersectionObserver(function(x){c.classList.toggle("off",!x[0].isIntersecting)}).observe(hero)}
+})();
+</script>
+<script>
+(function(){
+var NS="http://www.w3.org/2000/svg",hero=document.getElementById("top"),logo=document.querySelector(".logo"),chip=document.querySelector("#chip svg"),tb=document.querySelector("#tr .tb");
+if(!hero||!logo||!chip||!tb)return;
+var sv=document.createElementNS(NS,"svg");sv.setAttribute("class","ext");sv.setAttribute("aria-hidden","true");
+function mk(t,a,cls){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(cls)e.setAttribute("class",cls);sv.appendChild(e);return e}
+var pb=mk("path",{},"eb"),pg=mk("path",{},"eg"),pf=mk("path",{},"ef"),c1=mk("circle",{r:4}),c2=mk("circle",{r:4});
+document.body.appendChild(sv);var ks=document.createElement("style");document.head.appendChild(ks);
+function pts(d){var t=d.match(/[MLHV]|-?[\d.]+/g),o=[],x=0,y=0,i=0;
+while(i<t.length){var c=t[i++];if(c==="M"||c==="L"){x=+t[i++];y=+t[i++]}else if(c==="H"){x=+t[i++]}else if(c==="V"){y=+t[i++]}o.push([x,y])}return o}
+function build(){
+var sx0=window.pageXOffset,sy0=window.pageYOffset,m=chip.getScreenCTM();if(!m)return;
+var P=pts(tb.getAttribute("d")).map(function(a){var p=chip.createSVGPoint();p.x=a[0];p.y=a[1];p=p.matrixTransform(m);return[p.x+sx0,p.y+sy0]});
+var e=P[P.length-1],sx=e[0],sy=e[1],r=logo.getBoundingClientRect(),xm=r.left+sx0,yu=r.bottom+sy0+7,ad=Math.abs(yu-sy);
+if(sx-xm<20)return;
+if(ad>=1.5&&sx-12-ad>xm+10){P.push([sx-12,sy],[sx-12-ad,yu])}else if(ad>=1.5){P.push([sx-(sx-xm)*.3,yu])}
+P.push([xm,yu]);
+var d="M"+P.map(function(a){return a[0]+" "+a[1]}).join("L");
+[pb,pg,pf].forEach(function(p){p.setAttribute("d",d)});
+var L=pf.getTotalLength(),w=Math.max(34,Math.min(60,L*.07));
+[pg,pf].forEach(function(p){p.setAttribute("stroke-dasharray",w+" "+(L+w));p.setAttribute("stroke-dashoffset",w)});
+ks.textContent="@keyframes extflow{from{stroke-dashoffset:"+w+"}to{stroke-dashoffset:"+(-L)+"}}";sv.style.setProperty("--T",Math.max(4,Math.min(10,L/105))+"s");
+var k=m.a;pb.style.strokeWidth=1.5*k+"px";pf.style.strokeWidth=2.6*k+"px";pg.style.strokeWidth=8*k+"px";[c1,c2].forEach(function(c){c.setAttribute("r",4*k);c.style.strokeWidth=1.5*k+"px"});c1.setAttribute("cx",sx);c1.setAttribute("cy",sy);c2.setAttribute("cx",xm);c2.setAttribute("cy",yu);
+sv.setAttribute("width",Math.max(document.documentElement.scrollWidth,sx+10));sv.setAttribute("height",Math.max(sy,yu)+30);
+}
+build();window.addEventListener("resize",build);window.addEventListener("load",build);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);
+if("IntersectionObserver"in window){new IntersectionObserver(function(x){sv.classList.toggle("off",!x[0].isIntersecting)}).observe(hero)}
 })();
 </script>
 </body>
