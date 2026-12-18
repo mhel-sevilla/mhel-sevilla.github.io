@@ -136,7 +136,7 @@ footer{position:relative;z-index:2;padding:32px var(--g);max-width:1200px;margin
 .chip .die{fill:hsl(var(--primary)/.1);animation:tdie 3.4s ease-in-out infinite}
 @keyframes tdie{0%,100%{fill:hsl(var(--primary)/.04)}50%{fill:hsl(var(--primary)/.2)}}
 .chip.off *{animation-play-state:paused!important}
-@media(max-width:767px){.chip{width:78vw;right:-13vw;top:calc(10vh + 7vw - 20px);opacity:.4}.ext{opacity:.4}}
+@media(max-width:767px){.chip{width:78vw;right:-13vw;top:calc(10vh + 7vw - 20px);opacity:.4}}
 .ext{position:absolute;left:0;top:0;z-index:55;pointer-events:none;overflow:visible}
 .ext path{fill:none;stroke:hsl(var(--primary));stroke-linecap:round;stroke-linejoin:round}
 .ext .eb{stroke:hsl(var(--primary)/.3);stroke-width:1.5}
@@ -336,11 +336,11 @@ if(x0-xm<20)return;
 if(D>=6){P=[[x0,ey],[x0,yu+D],[x0-D,yu],[xm,yu]]}else{P=[[x0,ey],[x0,yu],[xm,yu]]}
 var d="M"+P.map(function(a){return a[0]+" "+a[1]}).join("L");
 [pb,pg,pf].forEach(function(p){p.setAttribute("d",d)});
-var L=pf.getTotalLength(),w=20*m.a;
+var L=pf.getTotalLength(),w=32*m.a;
 [pg,pf].forEach(function(p){p.setAttribute("stroke-dasharray",w+" "+(L+w));p.setAttribute("stroke-dashoffset",w)});
 ks.textContent="@keyframes extflow{from{stroke-dashoffset:"+w+"}to{stroke-dashoffset:"+(-L)+"}}";sv.style.setProperty("--T",Math.max(4,Math.min(10,L/105))+"s");
 var k=m.a;pb.style.strokeWidth=1.5*k+"px";pf.style.strokeWidth=2.6*k+"px";pg.style.strokeWidth=8*k+"px";c2.setAttribute("r",4*k);c2.style.strokeWidth=1.5*k+"px";c2.setAttribute("cx",xm);c2.setAttribute("cy",yu);
-var cc=chip.createSVGPoint();cc.x=300;cc.y=300;cc=cc.matrixTransform(m);var R0=.7071*600*k,mg="radial-gradient(circle at "+(cc.x+sx0)+"px "+(cc.y+sy0)+"px,#000 "+(.58*R0)+"px,rgba(0,0,0,.5) "+(.74*R0)+"px)";sv.style.webkitMaskImage=mg;sv.style.maskImage=mg;
+var cc=chip.createSVGPoint();cc.x=300;cc.y=300;cc=cc.matrixTransform(m);var R0=.7071*600*k,na=window.matchMedia("(max-width:767px)").matches?.4:1,mg="radial-gradient(circle at "+(cc.x+sx0)+"px "+(cc.y+sy0)+"px,rgba(0,0,0,"+na+") "+(.58*R0)+"px,rgba(0,0,0,.85) "+(.74*R0)+"px)";sv.style.webkitMaskImage=mg;sv.style.maskImage=mg;
 sv.setAttribute("width",Math.max(document.documentElement.clientWidth,sx+10));sv.setAttribute("height",Math.max(sy,yu)+30);
 }
 build();window.addEventListener("resize",build);window.addEventListener("load",build);
