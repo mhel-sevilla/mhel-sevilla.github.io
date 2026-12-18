@@ -136,7 +136,7 @@ footer{position:relative;z-index:2;padding:32px var(--g);max-width:1200px;margin
 .chip .die{fill:hsl(var(--primary)/.1);animation:tdie 3.4s ease-in-out infinite}
 @keyframes tdie{0%,100%{fill:hsl(var(--primary)/.04)}50%{fill:hsl(var(--primary)/.2)}}
 .chip.off *{animation-play-state:paused!important}
-@media(max-width:767px){.chip{width:92vw;right:-20vw;top:10vh;opacity:.4}}
+@media(max-width:767px){.chip{width:78vw;right:-13vw;top:calc(10vh + 7vw);opacity:.4}}
 .ext{position:absolute;left:0;top:0;z-index:55;pointer-events:none;overflow:visible}
 .ext path{fill:none;stroke:hsl(var(--primary));stroke-linecap:round;stroke-linejoin:round}
 .ext .eb{stroke:hsl(var(--primary)/.3);stroke-width:1.5}
@@ -330,7 +330,7 @@ function pts(d){var t=d.match(/[MLHV]|-?[\d.]+/g),o=[],x=0,y=0,i=0;
 while(i<t.length){var c=t[i++];if(c==="M"||c==="L"){x=+t[i++];y=+t[i++]}else if(c==="H"){x=+t[i++]}else if(c==="V"){y=+t[i++]}o.push([x,y])}return o}
 function build(){
 var sx0=window.pageXOffset,sy0=window.pageYOffset,m=chip.getScreenCTM();if(!m)return;
-var P=pts(tb.getAttribute("d")).map(function(a){var p=chip.createSVGPoint();p.x=a[0];p.y=a[1];p=p.matrixTransform(m);return[p.x+sx0,p.y+sy0]});
+var R=pts(tb.getAttribute("d"));if(R[0][1]===200)R[0][1]=196;var P=R.map(function(a){var p=chip.createSVGPoint();p.x=a[0];p.y=a[1];p=p.matrixTransform(m);return[p.x+sx0,p.y+sy0]});
 var e=P[P.length-1],sx=e[0],sy=e[1],r=logo.getBoundingClientRect(),xm=r.left+sx0,yu=r.bottom+sy0+7,ad=Math.abs(yu-sy);
 if(sx-xm<20)return;
 if(ad>=1.5&&sx-12-ad>xm+10){P.push([sx-12,sy],[sx-12-ad,yu])}else if(ad>=1.5){P.push([sx-(sx-xm)*.3,yu])}
@@ -341,7 +341,7 @@ var L=pf.getTotalLength(),w=20*m.a;
 [pg,pf].forEach(function(p){p.setAttribute("stroke-dasharray",w+" "+(L+w));p.setAttribute("stroke-dashoffset",w)});
 ks.textContent="@keyframes extflow{from{stroke-dashoffset:"+w+"}to{stroke-dashoffset:"+(-L)+"}}";sv.style.setProperty("--T",Math.max(4,Math.min(10,L/105))+"s");
 var k=m.a;pb.style.strokeWidth=1.5*k+"px";pf.style.strokeWidth=2.6*k+"px";pg.style.strokeWidth=8*k+"px";c2.setAttribute("r",4*k);c2.style.strokeWidth=1.5*k+"px";c2.setAttribute("cx",xm);c2.setAttribute("cy",yu);
-sv.setAttribute("width",Math.max(document.documentElement.scrollWidth,sx+10));sv.setAttribute("height",Math.max(sy,yu)+30);
+sv.setAttribute("width",Math.max(document.documentElement.clientWidth,sx+10));sv.setAttribute("height",Math.max(sy,yu)+30);
 }
 build();window.addEventListener("resize",build);window.addEventListener("load",build);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);
