@@ -136,7 +136,7 @@ footer{position:relative;z-index:2;padding:32px var(--g);max-width:1200px;margin
 .chip .die{fill:hsl(var(--primary)/.1);animation:tdie 3.4s ease-in-out infinite}
 @keyframes tdie{0%,100%{fill:hsl(var(--primary)/.04)}50%{fill:hsl(var(--primary)/.2)}}
 .chip.off *{animation-play-state:paused!important}
-@media(max-width:767px){.chip{width:78vw;right:-13vw;top:calc(10vh + 7vw);opacity:.4}}
+@media(max-width:767px){.chip{width:78vw;right:-13vw;top:calc(10vh + 7vw - 20px);opacity:.4}}
 .ext{position:absolute;left:0;top:0;z-index:55;pointer-events:none;overflow:visible}
 .ext path{fill:none;stroke:hsl(var(--primary));stroke-linecap:round;stroke-linejoin:round}
 .ext .eb{stroke:hsl(var(--primary)/.3);stroke-width:1.5}
@@ -311,7 +311,7 @@ var NS="http://www.w3.org/2000/svg";
 var P=["M230 200V160L190 120H70","M265 200V100L235 70V10","M300 200V30","M335 200V90L375 50H520","M370 200V150L410 110H530L560 80","M400 235H460L500 275H590","M400 300H530V380","M400 335H480L520 375V470","M400 368H440L470 398H590","M370 400V450L410 490H530L555 515V590","M335 400V500L365 530V590","M300 400V570","M265 400V470L225 510H140","M230 400V440L190 480H70L40 510","M200 365H140L100 325H10","M200 330H90V260","M200 295H50","M200 258H120L90 228V160"];
 function mk(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);g.appendChild(e);return e}
 P.forEach(function(d,i){
-var b=mk("path",{d:d,"class":"tb"});var l=b.getTotalLength(),e=b.getPointAtLength(l);
+var b=mk("path",{d:d,"class":"tb"});if(i===0)b.style.visibility="hidden";var l=b.getTotalLength(),e=b.getPointAtLength(l);
 if(i)mk("circle",{cx:e.x,cy:e.y,r:4,"class":"tp"}).style.animationDelay=(i*.37)+"s";
 (i===0?[]:["tg","tf"]).forEach(function(k){var p=mk("path",{d:d,pathLength:100,"class":k});p.style.animationDuration=(3+(i%5)*.7)+"s";p.style.animationDelay=(i*.45)+"s"})
 });
@@ -331,9 +331,9 @@ while(i<t.length){var c=t[i++];if(c==="M"||c==="L"){x=+t[i++];y=+t[i++]}else if(
 function build(){
 var sx0=window.pageXOffset,sy0=window.pageYOffset,m=chip.getScreenCTM();if(!m)return;
 var R=pts(tb.getAttribute("d"));if(R[0][1]===200)R[0][1]=196;var P=R.map(function(a){var p=chip.createSVGPoint();p.x=a[0];p.y=a[1];p=p.matrixTransform(m);return[p.x+sx0,p.y+sy0]});
-var e=P[P.length-1],sx=e[0],sy=e[1],r=logo.getBoundingClientRect(),xm=r.left+sx0,yu=r.bottom+sy0+7,ad=Math.abs(yu-sy);
+P=P.slice(0,3);var c=P[2],r=logo.getBoundingClientRect(),xm=r.left+sx0,yu=r.bottom+sy0+7,sx=c[0],sy=c[1];
 if(sx-xm<20)return;
-if(ad>=1.5&&sx-12-ad>xm+10){P.push([sx-12,sy],[sx-12-ad,yu])}else if(ad>=1.5){P.push([sx-(sx-xm)*.3,yu])}
+var dy=yu-c[1],ad=Math.abs(dy);if(ad>1){var t=Math.min(20*m.a,ad*.5),sg=dy>0?1:-1;P.push([c[0],yu-sg*t],[c[0]-t,yu])}
 P.push([xm,yu]);
 var d="M"+P.map(function(a){return a[0]+" "+a[1]}).join("L");
 [pb,pg,pf].forEach(function(p){p.setAttribute("d",d)});
