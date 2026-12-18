@@ -330,17 +330,17 @@ function pts(d){var t=d.match(/[MLHV]|-?[\d.]+/g),o=[],x=0,y=0,i=0;
 while(i<t.length){var c=t[i++];if(c==="M"||c==="L"){x=+t[i++];y=+t[i++]}else if(c==="H"){x=+t[i++]}else if(c==="V"){y=+t[i++]}o.push([x,y])}return o}
 function build(){
 var sx0=window.pageXOffset,sy0=window.pageYOffset,m=chip.getScreenCTM();if(!m)return;
-var R=pts(tb.getAttribute("d"));if(R[0][1]===200)R[0][1]=196;var P=R.map(function(a){var p=chip.createSVGPoint();p.x=a[0];p.y=a[1];p=p.matrixTransform(m);return[p.x+sx0,p.y+sy0]});
-P=P.slice(0,3);var c=P[2],r=logo.getBoundingClientRect(),xm=r.left+sx0,yu=r.bottom+sy0+7,sx=c[0],sy=c[1];
-if(sx-xm<20)return;
-var dy=yu-c[1],ad=Math.abs(dy);if(ad>1){var t=Math.min(20*m.a,ad*.5),sg=dy>0?1:-1;P.push([c[0],yu-sg*t],[c[0]-t,yu])}
-P.push([xm,yu]);
+var R=pts(tb.getAttribute("d")),q=chip.createSVGPoint();q.x=R[0][0];q.y=196;q=q.matrixTransform(m);
+var k=m.a,x0=q.x+sx0,ey=q.y+sy0,sx=x0,sy=ey,r=logo.getBoundingClientRect(),xm=r.left+sx0,yu=r.bottom+sy0+7,D=Math.min(40*k,ey-yu),P;
+if(x0-xm<20)return;
+if(D>=6){P=[[x0,ey],[x0,yu+D],[x0-D,yu],[xm,yu]]}else{P=[[x0,ey],[x0,yu],[xm,yu]]}
 var d="M"+P.map(function(a){return a[0]+" "+a[1]}).join("L");
 [pb,pg,pf].forEach(function(p){p.setAttribute("d",d)});
 var L=pf.getTotalLength(),w=20*m.a;
 [pg,pf].forEach(function(p){p.setAttribute("stroke-dasharray",w+" "+(L+w));p.setAttribute("stroke-dashoffset",w)});
 ks.textContent="@keyframes extflow{from{stroke-dashoffset:"+w+"}to{stroke-dashoffset:"+(-L)+"}}";sv.style.setProperty("--T",Math.max(4,Math.min(10,L/105))+"s");
 var k=m.a;pb.style.strokeWidth=1.5*k+"px";pf.style.strokeWidth=2.6*k+"px";pg.style.strokeWidth=8*k+"px";c2.setAttribute("r",4*k);c2.style.strokeWidth=1.5*k+"px";c2.setAttribute("cx",xm);c2.setAttribute("cy",yu);
+var cc=chip.createSVGPoint();cc.x=300;cc.y=300;cc=cc.matrixTransform(m);var R0=.7071*600*k,mg="radial-gradient(circle at "+(cc.x+sx0)+"px "+(cc.y+sy0)+"px,#000 "+(.58*R0)+"px,rgba(0,0,0,.4) "+(.74*R0)+"px)";sv.style.webkitMaskImage=mg;sv.style.maskImage=mg;
 sv.setAttribute("width",Math.max(document.documentElement.clientWidth,sx+10));sv.setAttribute("height",Math.max(sy,yu)+30);
 }
 build();window.addEventListener("resize",build);window.addEventListener("load",build);
