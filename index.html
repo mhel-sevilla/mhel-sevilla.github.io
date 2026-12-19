@@ -147,6 +147,17 @@ footer{position:relative;z-index:2;padding:32px var(--g);max-width:1200px;margin
 .ext .eg{stroke-width:8;opacity:.22}
 .ext circle{fill:#0a0f06;stroke:hsl(var(--primary));stroke-width:1.5;animation:tblink 3s ease-in-out infinite}
 .ext.off *{animation-play-state:paused!important}
+/* ===== GLASS ===== */
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(520px 520px at 12% 22%,hsl(var(--primary)/.16),transparent 70%),radial-gradient(640px 640px at 90% 55%,rgba(0,255,190,.09),transparent 70%),radial-gradient(560px 560px at 30% 92%,hsl(var(--primary)/.11),transparent 70%)}
+nav{background:rgba(18,18,18,.42);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);border-bottom:1px solid rgba(255,255,255,.08)}
+section.s .row,section.s .skill{background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);border-radius:16px;-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 30px rgba(0,0,0,.28)}
+section.s .row{padding:22px 24px}
+section.s .skill{padding:16px 22px}
+#services>div,#experience>div,#education>div{display:grid;gap:14px;align-content:start}
+.skill-list{gap:12px}
+.rv.in .row:hover,.rv.in .skill:hover{border-color:hsl(var(--primary)/.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 14px 30px -10px hsl(var(--primary)/.55)}
+.btns a.b2{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ct2 .social a{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 </style>
 </head>
 <body>
