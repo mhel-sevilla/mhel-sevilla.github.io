@@ -148,7 +148,383 @@ footer{position:relative;z-index:2;padding:32px var(--g);max-width:1200px;margin
 .ext circle{fill:#0a0f06;stroke:hsl(var(--primary));stroke-width:1.5;animation:tblink 3s ease-in-out infinite}
 .ext.off *{animation-play-state:paused!important}
 /* ===== GLASS ===== */
-nav{top:12px;left:14px;right:14px;padding:10px calc(var(--edge) - 14px);border-radius:12px;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 30px rgba(0,0,0,.4)}
+nav{top:20px;left:14px;right:14px;padding:10px calc(var(--edge) - 14px);border-radius:12px;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 30px rgba(0,0,0,.4)}
+.menu{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
+@media(max-width:767px){.links.open{top:calc(100% + 8px);border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(18,18,18,.94);padding:6px 20px 10px}}
+section.s .row,section.s .skill{background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);border-radius:16px;-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 30px rgba(0,0,0,.28)}
+section.s .row{padding:22px 24px}
+section.s .skill{padding:16px 22px}
+#services>div,#experience>div,#education>div{display:grid;gap:14px;align-content:start}
+.skill-list{gap:12px}
+.rv.in .row:hover,.rv.in .skill:hover{border-color:hsl(var(--primary)/.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 14px 30px -10px hsl(var(--primary)/.55)}
+.btns a.b2{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ct2 .social a{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+</style>
+</head>
+<body>
+
+<a class="logo" href="#top">MELANCHOLO SEVILLA</a>
+<nav>
+<button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-links"><i></i><i></i><i></i></button>
+<div class="links" id="menu-links">
+<a href="#top">Home</a>
+<a href="#services">Services</a>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#experience">Experience</a>
+<a href="#education">Education</a>
+<a href="#contact">Contact</a>
+</div>
+<a class="cta-nav" href="https://wa.me/971583043471" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+</nav>
+
+<header class="hero" id="top">
+<div class="grid"></div>
+<div class="glow" id="glow"></div>
+<div class="chip" id="chip" aria-hidden="true"><svg viewBox="0 0 600 600"><defs><radialGradient id="cg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#90ff03" stop-opacity=".32"/><stop offset="1" stop-color="#90ff03" stop-opacity="0"/></radialGradient></defs><circle class="halo" cx="300" cy="300" r="260"/><g id="tr"></g><rect class="cb" x="196" y="196" width="208" height="208" rx="18" fill="#0a0f06" stroke="#90ff03" stroke-opacity=".75" stroke-width="2"/><rect class="die" x="226" y="226" width="148" height="148" rx="10" stroke="#90ff03" stroke-opacity=".45" stroke-width="1.5"/><text x="300" y="322" text-anchor="middle" font-family="Sora,system-ui,sans-serif" font-weight="700" font-size="62" fill="#90ff03">AI</text></svg></div>
+<div class="ct">
+<h1 class="a" style="animation-delay:.2s">IT <span>&amp;</span> CCTV <span>Technician</span></h1>
+<p class="desc a" style="animation-delay:.55s">Experienced IT Technician skilled in hardware/software troubleshooting, CCTV installation, LAN configuration, and providing on-site or remote support. Known for attention to detail and effective problem-solving in residential and commercial settings.</p>
+<div class="btns a" style="animation-delay:.7s">
+<a class="b1" href="#contact">Contact Me</a>
+<a class="b2" href="#experience">View Experience</a>
+<a class="b2" href="assets/Melancholo-Sevilla-CV.pdf" target="_blank" rel="noopener" download>Download CV</a>
+</div>
+<p class="trust a" style="animation-delay:.85s">Based in Dubai, UAE &middot; IT Support &middot; CCTV / ELV Technician</p>
+</div>
+</header>
+
+<section class="s rv" id="services">
+<h2>Services</h2>
+<div>
+<div class="row"><b>Computer &amp; Peripheral Repair</b><p>Diagnosis and repair of hardware and software faults on computers, servers, and peripherals, plus upgrades to CPUs, RAM, hard drives, and graphics cards.</p></div>
+<div class="row"><b>CCTV Installation &amp; Maintenance</b><p>Installation of IP cameras, NVRs, and DVRs for homes and businesses, including cabling, setup, routine checks, and repairs.</p></div>
+<div class="row"><b>LAN &amp; Network Setup</b><p>Setup, configuration, and troubleshooting of local area networks (LANs), including ongoing maintenance, on site or remotely.</p></div>
+<div class="row"><b>Windows 10/11/Server Installation &amp; Troubleshooting</b><p>Windows 10/11/Server installation, plus configuration, updating, optimization, and troubleshooting of operating systems and software.</p></div>
+<div class="row"><b>Live Event IT Support</b><p>Real-time technical support for presenters and attendees during live events, including setup and troubleshooting.</p></div>
+</div>
+</section>
+
+<section class="s rv" id="about">
+<h2>About</h2>
+<div>
+<p style="font-weight:300;font-size:clamp(1rem,1.7vw,1.35rem);line-height:1.6;max-width:36em">IT Support and CCTV / ELV Technician with experience in computer hardware and software troubleshooting, Windows 10/11/Server, LAN configuration, CCTV installation, and on-site and remote technical support. I have supported residential, commercial, and project-based environments, including the installation of Hanwha IP cameras at Kempinski Hotel in Dubai.</p>
+</div>
+</section>
+
+<section class="s rv" id="skills">
+<h2>Core Skills</h2>
+<div class="skill-list">
+<div class="skill">Windows 10/11/Server Installation &amp; Troubleshooting</div>
+<div class="skill">LAN/Network Configuration</div>
+<div class="skill">Hardware &amp; Software Troubleshooting</div>
+<div class="skill">Computer &amp; Peripheral Repair</div>
+<div class="skill">Remote &amp; On-Site Support</div>
+<div class="skill">Software Installation &amp; Updates</div>
+<div class="skill">CCTV Installation &amp; Maintenance</div>
+</div>
+</section>
+
+<section class="s rv" id="experience">
+<h2>Experience</h2>
+<div>
+<div class="row">
+<small>SEP 2026 – NOV 2026</small>
+<b>Freelance CCTV / ELV Technician, Al Salami Trading, Dubai, UAE</b>
+<ul>
+<li>Installed Hanwha IP Cameras at Kempinski Hotel.</li>
+<li>Performed CCTV installation and cabling as part of the project team.</li>
+<li>Participated in IDF Setup.</li>
+</ul>
+</div>
+<div class="row">
+<small>AUG 2025 – AUG 2026</small>
+<b>IT Support Technician, Janoob AlNoor, Dubai, UAE</b>
+<ul>
+<li>Installed and updated operating systems and applications.</li>
+<li>Diagnosed and resolved hardware, software, and network problems.</li>
+<li>Provided real-time IT support to presenters and attendees during events.</li>
+</ul>
+</div>
+<div class="row">
+<small>2022 – 2025</small>
+<b>IT Support Technician, MacsBox, Baguio City, Philippines</b>
+<ul>
+<li>Troubleshot and resolved hardware and software problems on computers.</li>
+<li>Installed, configured, and optimized operating systems and applications.</li>
+<li>Provided on-site and remote technical support to clients.</li>
+<li>Configured and managed local area networks (LANs).</li>
+</ul>
+</div>
+<div class="row">
+<small>2015 – 2018</small>
+<b>CCTV Technician, IravanSoft, Taytay, Rizal, Philippines</b>
+<ul>
+<li>Installed and maintained CCTV systems for residential and commercial clients.</li>
+<li>Set up IP cameras, NVRs, and DVRs for optimal functionality and security.</li>
+<li>Conducted routine system checks, troubleshot issues, and performed repairs as needed.</li>
+</ul>
+</div>
+<div class="row">
+<small>2013 – 2022</small>
+<b>Computer Repair Technician, Chelo Cafe, Cainta, Rizal, Philippines</b>
+<ul>
+<li>Diagnosed and repaired hardware and software issues on computers and servers.</li>
+<li>Upgraded system components, including CPUs, RAM, hard drives, and graphics cards.</li>
+<li>Installed and configured operating systems and software.</li>
+<li>Provided on-site and remote technical support.</li>
+<li>Set up and maintained local area networks.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="s rv" id="education">
+<h2>Education &amp; Training</h2>
+<div>
+<div class="row"><small>2025</small><b>Computer Systems Servicing, TESDA, Taytay, Rizal, Philippines</b></div>
+<div class="row"><small>2003 – 2004</small><b>Electronics Technology, Marikina Institute of Science and Technology, Philippines</b></div>
+<div class="row"><small>2001</small><b>Consumer Electronics, TESDA, Cainta, Rizal, Philippines</b></div>
+</div>
+</section>
+
+<section class="s ct2 rv" id="contact">
+<h2>Contact</h2>
+<div>
+<a href="mailto:mhelsevilla29@gmail.com">mhelsevilla29@gmail.com</a>
+<a href="tel:+971583043471">+971 58 304 3471</a>
+<div class="social">
+<a href="https://www.facebook.com/CholoBSevilla" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+<a href="https://m.me/CholoBSevilla" target="_blank" rel="noopener" aria-label="Messenger"><svg viewBox="0 0 24 24"><path d="M12 0C5.24 0 0 4.952 0 11.64c0 3.5 1.44 6.52 3.78 8.6.2.18.32.43.33.7l.07 2.14c.02.68.72 1.12 1.34.85l2.39-1.05c.2-.09.42-.1.63-.05 1.1.3 2.27.46 3.46.46 6.76 0 12-4.95 12-11.64C24 4.95 18.76 0 12 0zm7.2 8.96l-3.52 5.58c-.56.89-1.76 1.11-2.6.48l-2.8-2.1a.72.72 0 00-.87 0l-3.78 2.87c-.5.38-1.16-.22-.82-.75l3.52-5.58c.56-.89 1.76-1.11 2.6-.48l2.8 2.1c.26.2.61.2.87 0l3.78-2.87c.5-.38 1.16.22.82.75z"/></svg></a>
+<a href="https://wa.me/971583043471" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<a href="mailto:mhelsevilla29@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4.2l-8 5-8-5V6l8 5 8-5v2.2z"/></svg></a>
+</div>
+<p style="margin-top:24px">Al Muraqqabat, Deira, Dubai, UAE</p>
+</div>
+</section>
+
+<footer>Melancholo Sevilla</footer>
+
+<script>
+(function(){
+var rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+var hero=document.getElementById("top"),g=document.getElementById("glow");
+if(rm||!g||!window.matchMedia("(hover:hover)").matches)return;
+var tx=0,ty=0,x=0,y=0,run=false;
+function tick(){x+=(tx-x)*.12;y+=(ty-y)*.12;g.style.transform="translate3d("+x+"px,"+y+"px,0)";
+if(Math.abs(tx-x)>.5||Math.abs(ty-y)>.5){requestAnimationFrame(tick)}else{run=false}}
+hero.addEventListener("mousemove",function(e){var r=hero.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;g.classList.add("on");if(!run){run=true;requestAnimationFrame(tick)}});
+hero.addEventListener("mouseleave",function(){g.classList.remove("on")});
+})();
+(function(){var b=document.querySelector(".menu"),l=document.querySelector(".links");if(!b||!l)return;function t(o){l.classList.toggle("open",o);b.setAttribute("aria-expanded",o)}b.addEventListener("click",function(){t(!l.classList.contains("open"))});l.addEventListener("click",function(e){if(e.target.closest("a"))t(false)});document.addEventListener("click",function(e){if(!e.target.closest("nav"))t(false)})})();
+(function(){
+var g=document.getElementById("tr"),c=document.getElementById("chip"),hero=document.getElementById("top");if(!g||!c)return;
+var NS="http://www.w3.org/2000/svg";
+var P=["M230 200V160L190 120H70","M265 200V100L235 70V10","M300 200V30","M335 200V90L375 50H520","M370 200V150L410 110H530L560 80","M400 235H460L500 275H590","M400 300H530V380","M400 335H480L520 375V470","M400 368H440L470 398H590","M370 400V450L410 490H530L555 515V590","M335 400V500L365 530V590","M300 400V570","M265 400V470L225 510H140","M230 400V440L190 480H70L40 510","M200 365H140L100 325H10","M200 330H90V260","M200 295H50","M200 258H120L90 228V160"];
+function mk(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);g.appendChild(e);return e}
+P.forEach(function(d,i){
+var b=mk("path",{d:d,"class":"tb"});if(i===0)b.style.visibility="hidden";var l=b.getTotalLength(),e=b.getPointAtLength(l);
+if(i)mk("circle",{cx:e.x,cy:e.y,r:4,"class":"tp"}).style.animationDelay=(i*.37)+"s";
+(i===0?[]:["tg","tf"]).forEach(function(k){var p=mk("path",{d:d,pathLength:100,"class":k});p.style.animationDuration=(3+(i%5)*.7)+"s";p.style.animationDelay=(i*.45)+"s"})
+});
+if(hero&&"IntersectionObserver"in window){new IntersectionObserver(function(x){c.classList.toggle("off",!x[0].isIntersecting)}).observe(hero)}
+})();
+</script>
+<script>
+(function(){
+var NS="http://www.w3.org/2000/svg",hero=document.getElementById("top"),logo=document.querySelector(".logo"),chip=document.querySelector("#chip svg"),tb=document.querySelector("#tr .tb");
+if(!hero||!logo||!chip||!tb)return;
+var sv=document.createElementNS(NS,"svg");sv.setAttribute("class","ext");sv.setAttribute("aria-hidden","true");
+function mk(t,a,cls){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(cls)e.setAttribute("class",cls);sv.appendChild(e);return e}
+var pb=mk("path",{},"eb"),pg=mk("path",{},"eg"),pf=mk("path",{},"ef"),c2=mk("circle",{r:4});
+document.body.appendChild(sv);var ks=document.createElement("style");document.head.appendChild(ks);
+var LT=[],G={L:0,w:0,lg:0},txt=logo.textContent;logo.setAttribute("aria-label",txt);logo.textContent="";
+txt.split("").forEach(function(c){if(c===" "){logo.appendChild(document.createTextNode(" "));return}var sp=document.createElement("span");sp.className="ch";sp.setAttribute("aria-hidden","true");sp.textContent=c;logo.appendChild(sp);LT.push({el:sp,s:0,on:false})});
+function pts(d){var t=d.match(/[MLHV]|-?[\d.]+/g),o=[],x=0,y=0,i=0;
+while(i<t.length){var c=t[i++];if(c==="M"||c==="L"){x=+t[i++];y=+t[i++]}else if(c==="H"){x=+t[i++]}else if(c==="V"){y=+t[i++]}o.push([x,y])}return o}
+function build(){
+var sx0=window.pageXOffset,sy0=window.pageYOffset,m=chip.getScreenCTM();if(!m)return;
+var R=pts(tb.getAttribute("d")),q=chip.createSVGPoint();q.x=R[0][0];q.y=196;q=q.matrixTransform(m);
+var k=m.a,x0=q.x+sx0,ey=q.y+sy0,sx=x0,sy=ey,r=logo.getBoundingClientRect(),xm=r.left+sx0,yu=r.bottom+sy0+7,D=Math.min(40*k,ey-yu),P;
+if(x0-xm<20)return;
+if(D>=6){P=[[x0,ey],[x0,yu+D],[x0-D,yu],[xm,yu]]}else{P=[[x0,ey],[x0,yu],[xm,yu]]}
+var d="M"+P.map(function(a){return a[0]+" "+a[1]}).join("L");
+[pb,pg,pf].forEach(function(p){p.setAttribute("d",d)});
+var L=pf.getTotalLength(),w=32*m.a;
+[pg,pf].forEach(function(p){p.setAttribute("stroke-dasharray",w+" "+(L+w));p.setAttribute("stroke-dashoffset",w)});
+G.L=L;G.w=w;G.lg=60*k;var hx=P[P.length-2][0],sh=L-(hx-xm);LT.forEach(function(o){var rr=o.el.getBoundingClientRect();o.s=Math.max(L-(rr.left+rr.width/2+sx0-xm),sh)});
+ks.textContent="@keyframes extflow{from{stroke-dashoffset:"+w+"}to{stroke-dashoffset:"+(-L)+"}}";sv.style.setProperty("--T",Math.max(4,Math.min(10,L/105))+"s");
+var k=m.a;pb.style.strokeWidth=1.5*k+"px";pf.style.strokeWidth=2.6*k+"px";pg.style.strokeWidth=8*k+"px";c2.setAttribute("r",4*k);c2.style.strokeWidth=1.5*k+"px";c2.setAttribute("cx",xm);c2.setAttribute("cy",yu);
+var cc=chip.createSVGPoint();cc.x=300;cc.y=300;cc=cc.matrixTransform(m);var R0=.7071*600*k,na=window.matchMedia("(max-width:767px)").matches?.4:1,mg="radial-gradient(circle at "+(cc.x+sx0)+"px "+(cc.y+sy0)+"px,rgba(0,0,0,"+na+") "+(.58*R0)+"px,rgba(0,0,0,.85) "+(.74*R0)+"px)";sv.style.webkitMaskImage=mg;sv.style.maskImage=mg;
+sv.setAttribute("width",Math.max(document.documentElement.clientWidth,sx+10));sv.setAttribute("height",Math.max(sy,yu)+30);
+}
+build();window.addEventListener("resize",build);window.addEventListener("load",build);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);
+var run=false,vis=true;
+function frame(){if(!vis){run=false;return}
+var an=pf.getAnimations&&pf.getAnimations()[0];
+if(an&&G.L){var p=an.effect.getComputedTiming().progress;if(p!=null){var hd=(G.L+G.w)*p,tl=hd-G.w;LT.forEach(function(o){var lit=hd>=o.s&&tl<=o.s+G.lg;if(lit!==o.on){o.on=lit;o.el.classList.toggle("on",lit)}})}}
+requestAnimationFrame(frame)}
+function go(){if(!run){run=true;requestAnimationFrame(frame)}}
+if("IntersectionObserver"in window){new IntersectionObserver(function(x){vis=x[0].isIntersecting;sv.classList.toggle("off",!vis);if(vis)go()}).observe(hero)}else{go()}
+go();
+})();
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Melancholo Sevilla | IT &amp; CCTV Technician</title>
+<meta name="claude:search" content="Dark, green-accented one-page portfolio and CV site for an IT support and CCTV/ELV technician. Visitors read services, skills, work experience and education, then contact by email, phone or chat. Also known as a resume or personal landing page.">
+<meta name="description" content="Portfolio of Melancholo Sevilla, IT &amp; CCTV Technician in Dubai, UAE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--background:0 0% 10%;--foreground:0 0% 96%;--primary:86.4 100% 50.6%;--primary-fg:0 0% 4%;--muted-fg:0 0% 72%;--border:0 0% 20%;--nav-button:0 0% 18%;--hero-bg:0 0% 8%;--g:24px;--edge:max(var(--g),calc((100% - 1200px)/2 + var(--g)))}
+@media(min-width:768px){:root{--g:40px}}
+@media(min-width:1024px){:root{--g:64px}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"Sora",sans-serif;-webkit-font-smoothing:antialiased;background:hsl(var(--hero-bg));color:hsl(var(--foreground))}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;justify-content:space-between;align-items:center;padding:20px var(--edge);gap:16px;background:hsl(var(--hero-bg)/.85)}
+.logo{position:absolute;top:132px;left:var(--edge);z-index:60;line-height:1;color:hsl(var(--foreground));font-size:clamp(1.15rem,2.4vw,2rem);font-weight:600;letter-spacing:-.025em}
+.links{display:none;gap:16px 24px;flex-wrap:wrap}
+nav>span{display:none}
+.cta-nav{margin-left:auto}
+.menu{display:flex;flex-direction:column;justify-content:center;gap:5px;width:48px;height:48px;padding:0 12px;border:0;border-radius:8px;background:hsl(var(--nav-button));cursor:pointer}
+.menu i{display:block;height:2px;background:#fff;border-radius:2px;transition:transform .25s,opacity .2s}
+.menu[aria-expanded=true] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu[aria-expanded=true] i:nth-child(2){opacity:0}
+.menu[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(min-width:768px){.menu{display:none}}
+@media(max-width:767px){.links.open{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;position:absolute;top:100%;left:0;right:0;padding:4px var(--edge) 16px;background:hsl(var(--hero-bg));border-bottom:1px solid hsl(var(--primary))}.links.open a{font-size:.8rem;padding:14px 0;border-bottom:1px solid hsl(var(--border))}.links.open a:last-child{border-bottom:none}}
+@media(max-width:1023px){.links{gap:12px 14px;flex-wrap:nowrap}.links a{font-size:.68rem;letter-spacing:.05em}}
+.links a{font-size:.75rem;color:#fff;text-transform:uppercase;letter-spacing:.08em;transition:color .2s}
+.links a:hover{color:hsl(var(--primary))}
+.links a{position:relative}
+@media(hover:hover){
+.links a:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:hsl(var(--primary));box-shadow:0 0 8px hsl(var(--primary)/.7);transform:scaleX(0);transform-origin:right;transition:transform .12s ease-in}
+.links a:hover:after{transform:scaleX(1);transform-origin:left;transition:transform .4s cubic-bezier(.16,1,.3,1)}
+}
+.cta-nav{display:flex;align-items:center;justify-content:center;width:52px;height:52px;flex:none;margin-left:auto;border-radius:50%;background:hsl(var(--primary));color:hsl(var(--primary-fg));transition:transform .2s}
+.cta-nav:hover{transform:scale(1.08)}
+.cta-nav:active{transform:scale(.97)}
+@media(min-width:768px){.links{display:flex}}
+.hero{min-height:100vh;display:flex;align-items:flex-end;position:relative;z-index:2;overflow:hidden;
+background:radial-gradient(ellipse 60% 55% at 78% 30%,hsl(var(--primary)/.14),transparent 70%),radial-gradient(ellipse 50% 50% at 15% 100%,hsl(var(--primary)/.07),transparent 70%),linear-gradient(180deg,hsl(0 0% 6%),hsl(var(--hero-bg)))}
+.ct{position:relative;z-index:10;width:100%;max-width:42rem;padding:176px var(--g) 40px;margin-left:max(0px,calc((100% - 1200px)/2))}
+.a{opacity:0;animation:fu .7s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes fu{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:none}}
+h1{font-size:clamp(2.25rem,6vw,4.5rem);font-weight:700;line-height:1.05;letter-spacing:-.05em;text-transform:uppercase;margin-bottom:20px}
+h1 span,.g{color:hsl(var(--primary))}
+
+.sub{color:hsl(var(--foreground)/.8);font-size:clamp(1.125rem,2.5vw,1.875rem);font-weight:300;margin-bottom:12px}
+.desc{color:hsl(var(--muted-fg));font-size:clamp(.875rem,1.5vw,1.25rem);font-weight:300;margin-bottom:16px;line-height:1.6}
+.btns{display:flex;flex-wrap:wrap;gap:12px;font-weight:700}
+.btns a{flex:1 1 0;min-width:150px;text-align:center;padding:12px 24px;font-size:.875rem;border-radius:2px;transition:all .2s;white-space:nowrap}
+@media(min-width:768px){.btns a{padding:16px 32px}}
+@media(max-width:639px){.btns a{flex:1 1 100%}}
+.b1,.b2{border:1px solid transparent}
+.b1{background:hsl(var(--primary));color:hsl(var(--primary-fg))}
+.b2{border-color:#fff;color:#fff}
+.b1:hover{filter:brightness(.9)}
+.b2:hover{background:hsl(0 0% 100%/.1)}
+.btns a:active{transform:scale(.97)}
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+.btns a{position:relative}
+@media(hover:hover){
+.btns a:after{content:"";position:absolute;inset:-3px;border-radius:4px;padding:2px;pointer-events:none;background:conic-gradient(from var(--a),transparent 0 55%,hsl(var(--primary)/.15) 70%,hsl(var(--primary)) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 0 5px hsl(var(--primary)));opacity:0;transition:opacity .3s ease}
+.btns a:hover:after{opacity:1;animation:ringspin 1.4s linear infinite}
+@keyframes ringspin{to{--a:360deg}}
+}
+.trust{color:hsl(var(--muted-fg)/.6);font-size:.75rem;font-weight:300;margin-top:16px}
+section.s{position:relative;z-index:2;padding:clamp(64px,9vw,120px) var(--g);max-width:1200px;margin:auto;display:grid;gap:24px}
+section.s:after{content:"";position:absolute;top:0;left:var(--g);right:var(--g);height:1px;pointer-events:none;background:hsl(var(--primary));box-shadow:0 0 8px hsl(var(--primary)/.6);clip-path:inset(0 100% 0 0)}
+section.s.in:after{animation:ecgd 1.3s cubic-bezier(.16,1,.3,1) .15s both}
+@keyframes ecgd{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+@media(min-width:900px){section.s{grid-template-columns:1fr 2fr}.s h2{padding-top:20px}.row:first-child{padding-top:20px}#about>div,#contact>div{padding-top:20px}}
+.s h2{font-size:clamp(1.75rem,3.4vw,2.75rem);font-weight:600;letter-spacing:-.04em;line-height:1.1}
+.row{display:grid;gap:6px;padding:20px 0;border-bottom:1px solid hsl(var(--primary))}
+.row:last-child{border-bottom:none}
+@media(max-width:899px){.row:first-child,.skill:first-child{padding-top:0}}
+.row b{font-weight:600;font-size:1.05rem}
+.row small{color:hsl(var(--primary));font-size:.75rem;letter-spacing:.06em}
+.row p{color:hsl(var(--muted-fg));font-weight:300;font-size:.95rem;line-height:1.6;max-width:42em}
+.row ul{list-style:none;color:hsl(var(--muted-fg));font-weight:300;font-size:.95rem;line-height:1.7}
+.row li:before{content:"— ";color:hsl(var(--primary))}
+.skill-list{display:grid;grid-template-columns:1fr;gap:0}
+.skill{padding:20px 0;border-bottom:1px solid hsl(var(--primary));background:transparent;color:#fff;font-size:.9rem;line-height:1.5;font-weight:300}
+.skill:last-child{border-bottom:none}
+.skill:before{content:"✓ ";color:hsl(var(--primary));font-weight:600}
+.ct2 a{display:block;font-size:clamp(1.1rem,2.4vw,1.8rem);font-weight:500;margin-bottom:8px;transition:color .2s}
+.ct2 a:hover{color:hsl(var(--primary))}
+.ct2 p{color:hsl(var(--muted-fg));font-weight:300}
+.social{display:flex;gap:12px;margin-top:16px}
+.ct2 .social a{display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin:0;border-radius:50%;background:hsl(var(--nav-button));color:#fff;transition:all .2s}
+.ct2 .social a:hover{background:hsl(var(--primary));color:hsl(var(--primary-fg));transform:translateY(-3px)}
+.social svg{width:22px;height:22px;fill:currentColor}
+#contact>div{padding-bottom:20px;border-bottom:1px solid hsl(var(--primary))}
+.cta-nav svg{display:block;width:28px;height:28px;fill:currentColor}
+footer{position:relative;z-index:2;padding:32px var(--g);max-width:1200px;margin:auto;text-align:left;color:#fff;font-size:.75rem;font-weight:300}
+.grid{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(hsl(var(--primary)/.06) 1px,transparent 1px),linear-gradient(90deg,hsl(var(--primary)/.06) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 70% 35%,#000,transparent 75%);mask-image:radial-gradient(ellipse 70% 70% at 70% 35%,#000,transparent 75%)}
+.glow{position:absolute;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;z-index:1;pointer-events:none;border-radius:50%;background:radial-gradient(circle,hsl(var(--primary)/.22),transparent 65%);opacity:0;transition:opacity .4s;will-change:transform}
+.glow.on{opacity:1}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+.row{transition:border-color .25s}
+.rv .row,.rv .skill{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .9s cubic-bezier(.16,1,.3,1),translate .4s cubic-bezier(.16,1,.3,1),box-shadow .4s ease,border-color .4s ease,color .4s ease}
+.rv h2{opacity:0;transform:translateY(28px);filter:blur(8px);letter-spacing:.06em;transition:opacity .9s ease .05s,transform 1s cubic-bezier(.16,1,.3,1) .05s,filter .9s ease .05s,letter-spacing 1.2s cubic-bezier(.16,1,.3,1) .05s}
+.rv.in h2{opacity:1;transform:none;filter:none;letter-spacing:-.04em}
+.rv.in .row,.rv.in .skill{opacity:1;transform:none}
+.rv.in .row:nth-child(2),.rv.in .skill:nth-child(2){transition-delay:.1s,.1s,0s,0s,0s,0s}
+.rv.in .row:nth-child(3),.rv.in .skill:nth-child(3){transition-delay:.2s,.2s,0s,0s,0s,0s}
+.rv.in .row:nth-child(4),.rv.in .skill:nth-child(4){transition-delay:.3s,.3s,0s,0s,0s,0s}
+.rv.in .row:nth-child(5),.rv.in .skill:nth-child(5){transition-delay:.4s,.4s,0s,0s,0s,0s}
+.rv.in .skill:nth-child(6){transition-delay:.5s,.5s,0s,0s,0s,0s}
+.rv.in .skill:nth-child(7){transition-delay:.6s,.6s,0s,0s,0s,0s}
+.row b{transition:color .35s ease}
+@media(hover:hover){
+.rv.in .row:hover{translate:0 -5px;border-bottom-color:hsl(var(--primary));box-shadow:0 10px 16px -12px hsl(var(--primary))}
+.rv.in .row:hover b{color:hsl(var(--primary))}
+.rv.in .skill:hover{translate:0 -5px;color:hsl(var(--primary));border-bottom-color:hsl(var(--primary));box-shadow:0 10px 16px -12px hsl(var(--primary))}
+}
+
+.btns a{display:inline-block}
+@media(prefers-reduced-motion:reduce){.a{animation:none;opacity:1}.rv{opacity:1;transform:none;transition:none}.glow{display:none}}
+.chip{position:absolute;z-index:1;top:19vh;right:var(--edge);width:min(36vw,420px);pointer-events:none;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 58%,transparent 74%);mask-image:radial-gradient(circle at 50% 50%,#000 58%,transparent 74%)}
+.chip svg{display:block;width:100%;height:auto;overflow:visible}
+.chip .tb{fill:none;stroke:hsl(var(--primary)/.3);stroke-width:1.5;stroke-linejoin:round}
+.chip .tf,.chip .tg{fill:none;stroke:hsl(var(--primary));stroke-linecap:round;stroke-dasharray:9 120;stroke-dashoffset:9;animation:tflow 4s linear infinite}
+.chip .tf{stroke-width:2.6}
+.chip .tg{stroke-width:8;opacity:.22}
+@keyframes tflow{to{stroke-dashoffset:-100}}
+.chip .tp{fill:#0a0f06;stroke:hsl(var(--primary));stroke-width:1.5;animation:tblink 3s ease-in-out infinite}
+@keyframes tblink{0%,100%{opacity:.3}50%{opacity:1}}
+.chip .halo{fill:url(#cg);animation:thalo 3.4s ease-in-out infinite}
+@keyframes thalo{0%,100%{opacity:.55}50%{opacity:1}}
+.chip .die{fill:hsl(var(--primary)/.1);animation:tdie 3.4s ease-in-out infinite}
+@keyframes tdie{0%,100%{fill:hsl(var(--primary)/.04)}50%{fill:hsl(var(--primary)/.2)}}
+.chip.off *{animation-play-state:paused!important}
+@media(max-width:767px){.chip{width:78vw;right:-13vw;top:calc(10vh + 7vw - 20px);opacity:.4}}
+.logo .ch{transition:color .5s ease}
+.logo .ch.on{color:hsl(var(--primary))}
+.ext{position:absolute;left:0;top:0;z-index:55;pointer-events:none;overflow:visible}
+.ext path{fill:none;stroke:hsl(var(--primary));stroke-linecap:round;stroke-linejoin:round}
+.ext .eb{stroke:hsl(var(--primary)/.3);stroke-width:1.5}
+.ext .ef,.ext .eg{animation:extflow var(--T,5s) linear infinite}
+.ext .ef{stroke-width:2.6}
+.ext .eg{stroke-width:8;opacity:.22}
+.ext circle{fill:#0a0f06;stroke:hsl(var(--primary));stroke-width:1.5;animation:tblink 3s ease-in-out infinite}
+.ext.off *{animation-play-state:paused!important}
+/* ===== GLASS ===== */
+nav{top:20px;left:14px;right:14px;padding:10px calc(var(--edge) - 14px);border-radius:12px;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 30px rgba(0,0,0,.4)}
 .menu{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
 @media(max-width:767px){.links.open{top:calc(100% + 8px);border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(18,18,18,.94);padding:6px 20px 10px}}
 section.s .row,section.s .skill{background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);border-radius:16px;-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 30px rgba(0,0,0,.28)}
